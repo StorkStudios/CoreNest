@@ -61,8 +61,12 @@ namespace StorkStudios.CoreNest
 
                 if (animateColor)
                 {
-                    float delta = Time.deltaTime / fullyFilledBarColorAnimationDuration;
-                    fullFillFade = Mathf.Clamp01(fullFillFade + (fillAmount >= 1 ? delta : -delta));
+                    float delta = (fillAmount >= 1 ? 1 : -1);
+                    if (fullyFilledBarColorAnimationDuration != 0)
+                    {
+                        delta *= Time.deltaTime / fullyFilledBarColorAnimationDuration;
+                    }
+                    fullFillFade = Mathf.Clamp01(fullFillFade + delta);
                     image.color = Color.Lerp(gradient.Evaluate(fillAmount), fullyFilledBarColor, fullFillFade);
                 }
             }
